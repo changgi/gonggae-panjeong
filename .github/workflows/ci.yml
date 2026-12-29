@@ -38,9 +38,9 @@ jobs:
 
       - name: 구문 검사
         run: |
-          python3 -m py_compile scripts/engine_py.py scripts/build_scenarios.py scripts/benchmark.py scripts/verify_doc_sync.py scripts/make_og.py tests/test_engine.py tests/e2e_ui.py tests/ui_audit.py
+          python3 -m py_compile scripts/engine_py.py scripts/build_cases.py scripts/benchmark.py scripts/verify_doc_sync.py scripts/make_og.py scripts/check_http.py tests/test_engine.py tests/e2e_ui.py tests/ui_audit.py
 
-      - name: 시나리오 24건 재생성 확인
+      - name: 가상 문서 32건 재생성 확인
         run: |
           python3 scripts/build_cases.py
           git diff --exit-code -- data/cases.json
