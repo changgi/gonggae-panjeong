@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기록연구사가 4시간 씨름하던 공개 판정, 3분에 — 공개판정 길잡이</title>
+<meta name="description" content="공공기관 기록물 공개심의 담당 기록연구사가 문서 유형·포함 정보 12문항을 체크하면 공개/부분공개/비공개 판정, 가림 구간, 근거 조문(공공기관의 정보공개에 관한 법률 제9조 제1항), 판정 기록지가 3분에 나온다. 가상 문서 32케이스 실측.">
+<meta name="theme-color" content="#1e3446">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기록연구사가 4시간 씨름하던 공개 판정, 3분에 — 공개판정 길잡이">
+<meta property="og:description" content="12문항 체크로 공개/부분공개/비공개 판정·가림 구간·근거 조문·판정 기록지. 가상 문서 32케이스 판정 정확도 40.6% → 100.0%, 4시간 → 3분.">
+<meta property="og:url" content="https://changgi.github.io/gonggae-panjeong/">
+<meta property="og:image" content="https://changgi.github.io/gonggae-panjeong/docs/screenshots/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3446'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f6f7f4'%3E공%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="맨 위로">공개판정 길잡이</a>
+  <nav aria-label="쪽 내 이동">
+    <a href="#demo">데모</a>
+    <a href="#bench">실측표</a>
+    <a href="#made">만든 과정</a>
+    <a href="#limits">한계</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1-title">
+    <p class="eyebrow">AI 불씨 타산지석 2호 · 공개심의 도우미</p>
+    <h1 id="h1-title">기록연구사가 4시간 씨름하던 공개 판정, 3분에 — 공개판정 길잡이</h1>
+    <p class="lead">문서 유형과 포함 정보 12문항에 예·아니요로 답하면 공개·부분공개·비공개 판정, 가림 구간, 근거 조문(공공기관의 정보공개에 관한 법률 제9조 제1항), 판정 기록지 초안이 한 번에 나옵니다.</p>
+
+    <div class="hero-grid">
+      <article class="persona" aria-label="한 사람의 하루 한 장면">
+        <p class="persona-tag">한 사람의 하루</p>
+        <p class="persona-name">정은숙 기록연구사 · 14년차 · 시교육청 기록관</p>
+        <p>한 건 공개심의에 법령·유사 사례를 뒤지며 반나절, 네 시간이 걸립니다.</p>
+        <p>개인정보가 섞인 문서를 통째로 비공개했다가 되돌아오는 일도 잦습니다. 12문항만 체크하면 판정과 근거, 가림 구간, 기록지가 3분에 나옵니다.</p>
+        <p class="persona-note">정은숙 기록연구사는 이 저장소의 가상 인물입니다.</p>
+      </article>
+
+      <div class="stats" aria-label="전과 후 숫자">
+        <div class="stat">
+          <span class="stat-label">판정 소요</span>
+          <span class="stat-value"><s>240분</s> → <strong>3분</strong></span>
+          <span class="stat-foot">가상 32건 시간 모델</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">판정 정확도</span>
+          <span class="stat-value"><s>40.6%</s> → <strong>100.0%</strong></span>
+          <span class="stat-foot">32/32 · 가상 문서 내부 실측</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">가림 구간 F1</span>
+          <span class="stat-value"><s>0.742</s> → <strong>1.0</strong></span>
+          <span class="stat-foot">구간 66개 대조</span>
+        </div>
+      </div>
+    </div>
+    <p class="hero-cta"><a class="btn btn-primary" href="#demo">직접 만져보기</a> <a class="btn btn-ghost" href="#bench">실측표 보기</a></p>
+  </section>
+
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">직접 만져보기 — 12문항이면 판정이 나옵니다</h2>
+    <p class="section-lead">가상 문서 32개 중 하나를 고르면 12문항이 그 문서의 답으로 채워집니다. 문항을 바꿔 보거나 <strong>판정하기</strong>를 누르면 판정·근거 조문·가림 구간·판정 기록지가 바로 바뀝니다. <em>가상 문서이며, 법률 자문이 아니라 공개심의회 검토용 초안입니다.</em></p>
+
+    <div class="toolbar">
+      <label for="case-select">가상 문서 고르기 (32건)</label>
+      <div class="toolbar-row">
+        <select id="case-select" aria-describedby="demo-status"></select>
+        <button type="button" class="btn btn-secondary" id="btn-load">이 문서 불러오기</button>
+      </div>
+      <p class="status" id="demo-status" role="status">불러오는 중…</p>
+    </div>
+
+    <div class="official case-card" aria-label="문서 요약">
+      <p class="official-title" id="case-title">—</p>
+      <p class="case-meta" id="case-meta">—</p>
+      <p class="case-summary" id="case-summary">—</p>
+      <p class="case-secs-label">이 문서에 들어 있는 부분</p>
+      <ul class="sec-chips" id="case-sections"></ul>
+    </div>
+
+    <form id="form" novalidate autocomplete="off">
+      <fieldset class="questions" id="questions">
+        <legend>12문항 — 문서에 들어 있는 것만 예로 눌러 주세요</legend>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-big" id="btn-judge">판정하기</button>
+        <button type="button" class="btn btn-ghost" id="btn-example">이 케이스로 되돌리기</button>
+        <button type="button" class="btn btn-ghost" id="btn-print" disabled>기록지 인쇄</button>
+      </div>
+    </form>
+
+    <div id="result" class="result" hidden>
+      <p class="banner" id="verdict-banner" role="status"></p>
+
+      <div class="result-grid">
+        <section class="sheet-wrap" aria-labelledby="sheet-title">
+          <h3 id="sheet-title" class="sub">판정 기록지 초안 <span class="sheet-tag">A4 인쇄용</span></h3>
+          <div class="sheet" id="print-area" aria-label="판정 기록지 초안">
+            <p class="sheet-kicker">공개심의회 검토용 초안 (가상 양식)</p>
+            <h4 class="sheet-title">정보공개 판정 기록지</h4>
+            <dl class="sheet-fields" id="sheet-fields"></dl>
+            <p class="sheet-sign">검토자: <strong>정은숙 기록연구사(가상)</strong></p>
+            <p class="sheet-foot">이 기록지는 12문항 답을 규칙으로 정리한 초안입니다. 법률 자문이 아니며 공개심의회의 검토·결정을 대신하지 않습니다.</p>
+          </div>
+        </section>
+
+        <section class="basis" aria-labelledby="basis-title">
+          <h3 id="basis-title" class="sub">근거 조문 · 가림 구간</h3>
+          <div id="basis-list" class="basis-list"></div>
+          <div id="redact-list" class="redact-list"></div>
+          <div id="notes-list" class="notes-list"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="bench" id="bench" aria-labelledby="bench-title">
+    <h2 id="bench-title">실측표 — 가상 문서 32건, 7회 반복</h2>
+    <p class="section-lead">문서 제목·요약·구간은 모두 가상 샘플입니다. 정답은 전문가 룰 기준으로 케이스마다 적은 값이고, <code>scripts/benchmark.py</code>가 before(단순 규칙)와 after(앱 로직)를 대조합니다. <strong>내부 시나리오 실측이며 실사용자 수가 아닙니다.</strong></p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>before(단순 규칙) vs after(앱 로직)</caption>
+        <thead>
+          <tr><th scope="col">시스템</th><th scope="col">판정 정확도</th><th scope="col">근거 일치</th><th scope="col">가림 F1</th><th scope="col">소요</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">단순 규칙 — 비공개 사유가 하나라도 보이면 문서 전체 비공개</th><td>40.6%</td><td>31.2%</td><td>0.742</td><td>240분</td></tr>
+          <tr class="after"><th scope="row">공개판정 길잡이 (앱 로직)</th><td>100.0%</td><td>100.0%</td><td>1.0</td><td>3분</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>판정별 정답 수 (before → after)</caption>
+        <thead><tr><th scope="col">판정</th><th scope="col">before</th><th scope="col">after</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">공개</th><td>6/10</td><td>10/10</td></tr>
+          <tr><th scope="row">부분공개</th><td>0/15</td><td>15/15</td></tr>
+          <tr><th scope="row">비공개</th><td>7/7</td><td>7/7</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="bench-note">판정 정확도 59.4%p 향상 · 시간 237분 절약(98.8% 단축, 80.0배). 소요 시간은 가정한 시간 모델(240분 = 법령·사례 확인 60분 + 문서 검토·초안 150분 + 결재·기록지 30분, 3분 = 12문항 2분 + 확인·출력 1분)입니다. 실제 기록연구사 업무를 초시계로 잰 값이 아닙니다. 자세한 표는 <a href="BENCHMARK_REPORT.md">BENCHMARK_REPORT.md</a>.</p>
+  </section>
+
+  <section class="made" id="made" aria-labelledby="made-title">
+    <h2 id="made-title">만든 과정 — AI와 대화해 만든</h2>
+    <p>「AI 불씨」 본선에서 떨어진 뒤, 심사위원이 3초 만에 그릴 수 있는 '누구의 어떤 하루'부터 다시 세웠습니다. 처음엔 "공개 판정 자동화"였는데, 기록연구사의 실제 고민은 판정 자체보다 <strong>어디를 가리고 나머지를 공개할지</strong>였습니다. 「공공기관의 정보공개에 관한 법률」 제9조 제1항 8개 호를 인터넷에 공개된 조문 요지로 정리해 규칙으로 옮기고, 제6호·제7호의 단서(공익·권리구제, 생명·건강 보호)까지 조건으로 넣었습니다. 케이스를 32개 만들며 '국가안보 문서에 담당자 연락처가 함께 들어 있는' 경우처럼 전부 비공개 안에서도 부분 근거 호가 붙는 경우를 빠뜨려 판정이 어긋났고, 그 부분을 고쳐 32건 모두 전문가 정답과 같아졌습니다. 같은 규칙을 브라우저 자바스크립트에 옮겨 두 엔진의 판정이 32건에서 모두 같은지 자동으로 대조합니다.</p>
+  </section>
+
+  <section class="limits" id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">한계 · 면책</h2>
+    <p>이 페이지는 <strong>가상 문서</strong>로 만든 시범 도구입니다. 문서 제목·요약·구간은 모두 지어낸 값이며 실제 기관 문서나 실제 개인정보가 아닙니다. 32건의 수치는 내부 시나리오 실측이고 실사용자 수가 아니며, 소요 시간 240분 → 3분은 가정한 시간 모델의 값입니다. 근거 조문은 공개된 조문의 요지를 옮긴 것으로 최신 조문·개정 사항·기관 지침과 다를 수 있으니 반드시 원문과 기관 지침으로 확인해야 합니다. 이 도구는 <strong>법률 자문이 아니며</strong> 공개심의회의 심의·의결을 대신하지 않는 검토용 초안입니다. 판정·제출 결정은 기관의 공개심의회와 담당자가 합니다. 입력한 내용은 서버로 보내지 않고 브라우저 안에서만 처리됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>공개판정 길잡이 · AI 불씨 타산지석 2호 · MIT 라이선스 · <a href="https://github.com/changgi/gonggae-panjeong">github.com/changgi/gonggae-panjeong</a></p>
+  <p>가상 문서 내부 실측 · 실사용자 수 아님 · 법률 자문 아님 · 공개심의회 검토용 초안</p>
+</footer>
+
+<noscript><p class="noscript">이 데모는 자바스크립트가 필요합니다. 실측표와 설명은 그대로 읽을 수 있습니다.</p></noscript>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

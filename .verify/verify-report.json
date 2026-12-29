@@ -1,0 +1,105 @@
+{
+  "schema": "verify-report.v1",
+  "project": "/workspace/repos/gonggae-panjeong",
+  "name": "gonggae-panjeong",
+  "stack": "static",
+  "started_at": "2026-12-29T16:25:25",
+  "build": [
+    {
+      "command": "python3 -m py_compile scripts/engine_py.py scripts/build_cases.py scripts/benchmark.py scripts/verify_doc_sync.py scripts/make_og.py scripts/check_http.py tests/test_engine.py tests/e2e_ui.py tests/ui_audit.py",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.033,
+      "timed_out": false,
+      "ok": true
+    }
+  ],
+  "launch": {
+    "command": "python3 -m http.server 8802 --bind 127.0.0.1",
+    "health_url": "http://127.0.0.1:8802/index.html",
+    "ready": true,
+    "ready_ms": 209,
+    "last_error": null
+  },
+  "checks": [
+    {
+      "command": "python3 scripts/check_http.py http://127.0.0.1:8802/ 200",
+      "exit_code": 0,
+      "stdout": "HTTP 200\n",
+      "stderr": "",
+      "seconds": 0.042,
+      "timed_out": false,
+      "name": "index-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/check_http.py http://127.0.0.1:8802/src/engine.js 200",
+      "exit_code": 0,
+      "stdout": "HTTP 200\n",
+      "stderr": "",
+      "seconds": 0.043,
+      "timed_out": false,
+      "name": "engine-js-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/check_http.py http://127.0.0.1:8802/data/cases.json count 32",
+      "exit_code": 0,
+      "stdout": "count 32\n",
+      "stderr": "",
+      "seconds": 0.042,
+      "timed_out": false,
+      "name": "cases-32",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_*.py",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.001s\n\nOK\n",
+      "seconds": 0.036,
+      "timed_out": false,
+      "name": "unit-tests",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/benchmark.py --gate --no-write",
+      "exit_code": 0,
+      "stdout": "\n가상 문서 32건 · 구간 66개 · 7회 반복 · 동일 True\n시스템                                                     판정 정확도    근거 일치   가림 F1      소요\n단순 규칙 — 비공개 사유가 하나라도 보이면 문서 전체 비공개                      40.6%    31.2%   0.742    240분\n공개판정 길잡이 — 12문항 → 판정·근거 호·가림 구간·기록지                    100.0%   100.0%     1.0      3분\n\n판정별 (정답 수, before → after)\n  공개     6/10 → 10/10\n  부분공개   0/15 → 15/15\n  비공개    7/7 → 7/7\n\n판정 정확도 59.4%p 향상 · 시간 237분 절약(98.8% 단축, 80.0배)\n※ 가상 문서 내부 실측, 실사용자 수 아님. 시간은 TIME_MODEL 가정 모델값. 법률 자문 아님.\nPASS  케이스 32건 — 32건\nPASS  after 판정 32/32 — 32/32\nPASS  after 근거 32/32 — 32/32\nPASS  after 가림 F1 1.0 — 1.0\nPASS  before 정확도 < after — 40.6% < 100.0%\nPASS  7회 반복 동일 · 시간 240.0 → 3.0분 — 240 → 3분\n게이트 6/6 · PASS\n",
+      "stderr": "",
+      "seconds": 0.031,
+      "timed_out": false,
+      "name": "benchmark-gate",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "exit_code": 0,
+      "stdout": "어긋남 0\n",
+      "stderr": "",
+      "seconds": 0.022,
+      "timed_out": false,
+      "name": "doc-sync",
+      "ok": true,
+      "why": "ok"
+    }
+  ],
+  "budgets": {
+    "ready_ms": {
+      "limit": 1500,
+      "measured": 209,
+      "ok": true
+    }
+  },
+  "unmeasured_budgets": [
+    "ci_p90_minutes"
+  ],
+  "verdict": "PASS",
+  "seconds": 0.46
+}

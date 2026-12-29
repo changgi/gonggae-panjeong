@@ -1,0 +1,122 @@
+{
+ "passed": 23,
+ "total": 23,
+ "all_ok": true,
+ "results": [
+  {
+   "ok": true,
+   "name": "h1 하나",
+   "detail": "1"
+  },
+  {
+   "ok": true,
+   "name": "케이스 32개 목록",
+   "detail": "32"
+  },
+  {
+   "ok": true,
+   "name": "문항 12개",
+   "detail": "12"
+  },
+  {
+   "ok": true,
+   "name": "제목 일치",
+   "detail": "기록연구사가 4시간 씨름하던 공개 판정, 3"
+  },
+  {
+   "ok": true,
+   "name": "JS ↔ Python 엔진 32건 일치",
+   "detail": "32/32"
+  },
+  {
+   "ok": true,
+   "name": "C01 공개 판정",
+   "detail": "판정: 공개 — 문서 전체를 공개합니다."
+  },
+  {
+   "ok": true,
+   "name": "C11 부분공개 · 제6호",
+   "detail": "판정: 부분공개 — 구간 1곳을 가리고 나머지를 공개합니다. · redacted=1"
+  },
+  {
+   "ok": true,
+   "name": "제6호 이름 표시",
+   "detail": "개인 식별 정보"
+  },
+  {
+   "ok": true,
+   "name": "C34 비공개 · 제2호·제6호",
+   "detail": "판정: 비공개 — 문서 전체를 비공개합니다."
+  },
+  {
+   "ok": true,
+   "name": "C07 공익 예외 → 공개",
+   "detail": "판정: 공개 — 문서 전체를 공개합니다."
+  },
+  {
+   "ok": true,
+   "name": "C19 개인+경영 2구간 가림",
+   "detail": "판정: 부분공개 — 구간 2곳을 가리고 나머지를 공개합니다. · redacted=2"
+  },
+  {
+   "ok": true,
+   "name": "문항 직접 바꿈(제6호 단서) → 공개",
+   "detail": "판정: 공개 — 문서 전체를 공개합니다."
+  },
+  {
+   "ok": true,
+   "name": "기록지 인쇄 단추 활성",
+   "detail": "enabled"
+  },
+  {
+   "ok": true,
+   "name": "@media print 규칙 존재",
+   "detail": "True"
+  },
+  {
+   "ok": true,
+   "name": "390px 가로 넘침 0",
+   "detail": "scrollWidth=390 clientWidth=390"
+  },
+  {
+   "ok": true,
+   "name": "390px 터치 대상 44px 이상",
+   "detail": "0건"
+  },
+  {
+   "ok": true,
+   "name": "390px 문항 글씨 20px 이상",
+   "detail": "21.44px"
+  },
+  {
+   "ok": true,
+   "name": "390px 페이지 오류 0",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "name": "375px 가로 넘침 0",
+   "detail": "scrollWidth=375 clientWidth=375"
+  },
+  {
+   "ok": true,
+   "name": "375px 터치 대상 44px 이상",
+   "detail": "0건"
+  },
+  {
+   "ok": true,
+   "name": "375px 문항 글씨 20px 이상",
+   "detail": "21.44px"
+  },
+  {
+   "ok": true,
+   "name": "375px 페이지 오류 0",
+   "detail": ""
+  },
+  {
+   "ok": true,
+   "name": "콘솔 오류 0",
+   "detail": ""
+  }
+ ]
+}

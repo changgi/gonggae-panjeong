@@ -1,0 +1,1050 @@
+{
+ "schema": "benchmark-report.v1",
+ "project": "gonggae-panjeong",
+ "generated_at": "2026-12-29T16:19:14",
+ "meta": {
+  "cases": 32,
+  "sections": 66,
+  "repeat_runs": 7,
+  "identical_across_runs": true,
+  "note": "가상 문서 32건 내부 실측 — 실사용자 수 아님. 소요 시간은 TIME_MODEL 가정에 따른 모델값. 법률 자문 아님."
+ },
+ "systems": {
+  "before": {
+   "label": "단순 규칙 — 비공개 사유가 하나라도 보이면 문서 전체 비공개",
+   "verdict_ok": 13,
+   "verdict_accuracy_pct": 40.6,
+   "grounds_ok": 10,
+   "grounds_accuracy_pct": 31.2,
+   "section_redaction": {
+    "tp": 33,
+    "fp": 23,
+    "fn": 0,
+    "precision": 0.589,
+    "recall": 1.0,
+    "f1": 0.742
+   },
+   "by_verdict": {
+    "공개": {
+     "total": 10,
+     "ok": 6
+    },
+    "부분공개": {
+     "total": 15,
+     "ok": 0
+    },
+    "비공개": {
+     "total": 7,
+     "ok": 7
+    }
+   },
+   "time_min": 240
+  },
+  "after": {
+   "label": "공개판정 길잡이 — 12문항 → 판정·근거 호·가림 구간·기록지",
+   "verdict_ok": 32,
+   "verdict_accuracy_pct": 100.0,
+   "grounds_ok": 32,
+   "grounds_accuracy_pct": 100.0,
+   "section_redaction": {
+    "tp": 33,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "by_verdict": {
+    "공개": {
+     "total": 10,
+     "ok": 10
+    },
+    "부분공개": {
+     "total": 15,
+     "ok": 15
+    },
+    "비공개": {
+     "total": 7,
+     "ok": 7
+    }
+   },
+   "time_min": 3
+  }
+ },
+ "deltas": {
+  "verdict_accuracy_gain_pct": 59.4,
+  "time_saved_min": 237,
+  "time_reduction_pct": 98.8,
+  "time_ratio": 80.0
+ },
+ "time_model": {
+  "before": [
+   {
+    "label": "법령·유사 사례 확인",
+    "minutes": 60
+   },
+   {
+    "label": "문서 전체 검토·판정 초안 작성",
+    "minutes": 150
+   },
+   {
+    "label": "결재·판정 기록지 정리",
+    "minutes": 30
+   }
+  ],
+  "after": [
+   {
+    "label": "12문항 체크",
+    "minutes": 2
+   },
+   {
+    "label": "판정 확인·기록지 출력",
+    "minutes": 1
+   }
+  ],
+  "note": "문항별 분은 가정한 모델값이다(실제 기록연구사 업무를 초시계로 잰 값 아님)."
+ },
+ "grounds_table": {
+  "1": {
+   "label": "제9조 제1항 제1호",
+   "short": "법령상 비밀·비공개",
+   "text": "다른 법률 또는 법률이 위임한 명령에 따라 비밀 또는 비공개 사항으로 규정된 정보",
+   "scope": "full"
+  },
+  "2": {
+   "label": "제9조 제1항 제2호",
+   "short": "국가안전보장·국방·통일·외교",
+   "text": "국가안전보장·국방·통일·외교에 관한 정보로서 공개될 경우 국가의 중대한 이익을 현저히 해칠 우려가 있다고 인정되는 정보",
+   "scope": "full"
+  },
+  "3": {
+   "label": "제9조 제1항 제3호",
+   "short": "국민의 생명·신체·재산 보호",
+   "text": "공개될 경우 국민의 생명·신체 및 재산의 보호에 현저한 지장을 초래할 우려가 있다고 인정되는 정보",
+   "scope": "full"
+  },
+  "4": {
+   "label": "제9조 제1항 제4호",
+   "short": "진행 중인 재판·수사",
+   "text": "진행 중인 재판·수사 등에 관한 정보로서 공개될 경우 그 직무수행을 현저히 곤란하게 한다고 인정할 만한 상당한 이유가 있는 정보",
+   "scope": "full"
+  },
+  "5": {
+   "label": "제9조 제1항 제5호",
+   "short": "내부검토·의사결정 과정",
+   "text": "감사·감독·검사·시험·규제·입찰계약·기술개발·인사관리·의사결정 과정 또는 내부검토 과정에 있는 사항 등으로서 공개될 경우 업무의 공정한 수행이나 연구·개발에 현저한 지장을 초래한다고 인정할 만한 상당한 이유가 있는 정보",
+   "scope": "full"
+  },
+  "6": {
+   "label": "제9조 제1항 제6호",
+   "short": "개인 식별 정보",
+   "text": "이름·주민등록번호 등에 의하여 특정 개인을 알아볼 수 있는 정보(다른 정보와 쉽게 결합하여 알아볼 수 있는 것을 포함). 다만 공익 또는 개인의 권리구제를 위하여 필요하다고 인정되는 정보는 제외",
+   "scope": "partial"
+  },
+  "7": {
+   "label": "제9조 제1항 제7호",
+   "short": "법인·단체의 경영·영업 비밀",
+   "text": "법인·단체 또는 개인의 경영·영업상 비밀에 관한 사항으로서 공개될 경우 정당한 이익을 현저히 해할 우려가 있는 정보. 다만 생명·신체·건강 보호 또는 위법·부당한 사업활동으로부터 국민의 재산·생활 보호를 위해 공개할 필요가 있는 정보는 제외",
+   "scope": "partial"
+  },
+  "8": {
+   "label": "제9조 제1항 제8호",
+   "short": "부동산 투기·매점매석",
+   "text": "공개될 경우 부동산 투기·매점매석 등으로 특정인에게 이익 또는 불이익을 줄 우려가 있다고 인정되는 정보",
+   "scope": "partial"
+  }
+ },
+ "rows": {
+  "before": [
+   {
+    "id": "C01",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C02",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C03",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C04",
+    "doc_type": "civil",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C05",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C06",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C07",
+    "doc_type": "civil",
+    "expert_verdict": "공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": []
+   },
+   {
+    "id": "C08",
+    "doc_type": "civil",
+    "expert_verdict": "공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": []
+   },
+   {
+    "id": "C09",
+    "doc_type": "contract",
+    "expert_verdict": "공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": []
+   },
+   {
+    "id": "C10",
+    "doc_type": "contract",
+    "expert_verdict": "공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": []
+   },
+   {
+    "id": "C11",
+    "doc_type": "hr",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C12",
+    "doc_type": "hr",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C13",
+    "doc_type": "hr",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C14",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C15",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C16",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C17",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C19",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C20",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C21",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C22",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C23",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C24",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C25",
+    "doc_type": "internal",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C26",
+    "doc_type": "general",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": false,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C28",
+    "doc_type": "general",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C29",
+    "doc_type": "hr",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C30",
+    "doc_type": "general",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C31",
+    "doc_type": "audit",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C32",
+    "doc_type": "internal",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C33",
+    "doc_type": "internal",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C34",
+    "doc_type": "general",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": false,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   }
+  ],
+  "after": [
+   {
+    "id": "C01",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C02",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C03",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C04",
+    "doc_type": "civil",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C05",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C06",
+    "doc_type": "general",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C07",
+    "doc_type": "civil",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C08",
+    "doc_type": "civil",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C09",
+    "doc_type": "contract",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C10",
+    "doc_type": "contract",
+    "expert_verdict": "공개",
+    "pred_verdict": "공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [],
+    "expert_redacted": []
+   },
+   {
+    "id": "C11",
+    "doc_type": "hr",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C12",
+    "doc_type": "hr",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C13",
+    "doc_type": "hr",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C14",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C15",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C16",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C17",
+    "doc_type": "civil",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C19",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C20",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C21",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C22",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C23",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C24",
+    "doc_type": "contract",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C25",
+    "doc_type": "internal",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C26",
+    "doc_type": "general",
+    "expert_verdict": "부분공개",
+    "pred_verdict": "부분공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1"
+    ],
+    "expert_redacted": [
+     "s1"
+    ]
+   },
+   {
+    "id": "C28",
+    "doc_type": "general",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C29",
+    "doc_type": "hr",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C30",
+    "doc_type": "general",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C31",
+    "doc_type": "audit",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C32",
+    "doc_type": "internal",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C33",
+    "doc_type": "internal",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   },
+   {
+    "id": "C34",
+    "doc_type": "general",
+    "expert_verdict": "비공개",
+    "pred_verdict": "비공개",
+    "verdict_ok": true,
+    "grounds_ok": true,
+    "pred_redacted": [
+     "s1",
+     "s2"
+    ],
+    "expert_redacted": [
+     "s1",
+     "s2"
+    ]
+   }
+  ]
+ }
+}
