@@ -166,9 +166,12 @@ def build():
                 s["expert_redact"] = s["category"] in cats
         expert = {"verdict": verdict, "grounds": grounds, "redacted": [s["key"] for s in sections if s["expert_redact"]]}
         got = eng.judge(answers, sections)
-        assert got["verdict"] == verdict, (c["id"], got["verdict"], verdict)
-        assert got["grounds"] == sorted(grounds, key=int), (c["id"], got["grounds"], grounds)
-        assert sorted(got["redacted"]) == sorted(expert["redacted"]), (c["id"], got["redacted"], expert["redacted"])
+        if got["verdict"] != verdict:
+            raise AssertionError((c["id"], got["verdict"], verdict))
+        if got["grounds"] != sorted(grounds, key=int):
+            raise AssertionError((c["id"], got["grounds"], grounds))
+        if sorted(got["redacted"]) != sorted(expert["redacted"]):
+            raise AssertionError((c["id"], got["redacted"], expert["redacted"]))
         cases.append({
             "id": c["id"], "doc_type": c["dtype"], "doc_type_label": eng.DOC_TYPES[c["dtype"]]["label"],
             "title": c["title"], "summary": c["summary"], "answers": answers, "sections": sections,
