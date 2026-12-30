@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — gonggae-panjeong. 게이트는 판정 규칙 엔진 단위 시험(tests/test_engine.py, scripts/engine_py.py — 제9조 제1항 각 호 적용·가림 구간).",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 엔진 단위 시험 16개가 초록인가",
+      "mutations": [],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "personal-partial-removed",
+      "why": "제6호 개인정보 부분공개 분기를 빼면(개인정보 가림 누락) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "scripts/engine_py.py",
+          "find": "    if personal and not personal_public:\n        partial_codes.append(\"6\")",
+          "replace": "    if False:\n        partial_codes.append(\"6\")"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "full-grounds-verdict",
+      "why": "제1~5호 비공개 사유가 있어도 전체 비공개로 판정하지 않게 되면 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "scripts/engine_py.py",
+          "find": "    is_full = len(full_grounds) > 0",
+          "replace": "    is_full = False"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "realestate-partial-removed",
+      "why": "제8호 부동산 부분공개 분기를 빼면 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "scripts/engine_py.py",
+          "find": "    if realestate:\n        partial_codes.append(\"8\")",
+          "replace": "    if False:\n        partial_codes.append(\"8\")"
+        }
+      ],
+      "gate": "{py} -m unittest discover -s tests -p \"test_*.py\"",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
